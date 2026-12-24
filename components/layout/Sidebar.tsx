@@ -179,7 +179,7 @@ onClose();
 
             <div className="leading-none">
               <h1 className="text-[16px] font-extrabold tracking-[0.025em] text-white">
-                BLUE HORIZON
+                Nile Crocodile
               </h1>
               <p className="mt-[5px] text-[9px] font-medium uppercase tracking-[0.19em] text-blue-100/75">
                 Travel Management
