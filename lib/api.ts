@@ -659,7 +659,7 @@
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ??
-  "http://192.168.1.163:3010/api";
+  "https://baking-visible-agency.ngrok-free.dev/booking/api";
 
 const ACCESS_TOKEN_KEY = "blue_horizon_access_token";
 
