@@ -157,48 +157,81 @@ const openBooking = (id: string) => {
 
   useEffect(() => {
     let mounted = true;
-    apiRequest<any[]>("/bookings")
-      .then((rows) => {
-        if (!mounted) return;
-        setBookings(
-          rows.map((row) => {
-            const services = (row.services ?? []).map((service: any) => ({
+   apiRequest<any>("/bookings")
+  .then((response) => {
+    console.log("[BOOKINGS] Raw API response:", response);
+    console.log(
+      "[BOOKINGS] Is array:",
+      Array.isArray(response)
+    );
+
+    const rows = Array.isArray(response)
+      ? response
+      : Array.isArray(response?.data)
+        ? response.data
+        : Array.isArray(response?.bookings)
+          ? response.bookings
+          : Array.isArray(response?.data?.bookings)
+            ? response.data.bookings
+            : null;
+
+    if (!rows) {
+      console.error(
+        "[BOOKINGS] Unexpected response structure:",
+        response
+      );
+
+      toast.error("Unexpected bookings API response.");
+      return;
+    }
+
+    if (!mounted) return;
+
+    setBookings(
+      rows.map((row: any) => {
+        const services = Array.isArray(row.services)
+          ? row.services.map((service: any) => ({
               id: service.id,
               name: service.name,
-              amount: Number(service.price),
+              amount: Number(service.price ?? 0),
               supplier: service.representativeName ?? "",
               cost: Number(service.representativePrice ?? 0),
-            }));
-            const totalAmount = services.reduce(
-              (sum: number, item: any) => sum + item.amount,
-              0,
-            );
-            const totalCost = services.reduce(
-              (sum: number, item: any) => sum + item.cost,
-              0,
-            );
-            return {
-              id: row.id,
-              customerName: row.client?.companyName ?? "—",
-              customerPhone: row.contactPhone ?? row.client?.phone ?? "",
-              existingCompany: row.client?.companyName,
-              bookingCompany: row.client?.companyName,
-              booker: row.booker?.name ?? "",
-              tourOperator: row.tourOperator ?? "",
-              travelDate: row.startDate,
-              status: row.status,
-              bookingStatus: "Created" as const,
-              paid: 0,
-              services,
-              totalAmount,
-              totalCost,
-              expectedProfit: totalAmount - totalCost,
-              remaining: totalAmount,
-              createdAt: row.createdAt,
-            };
-          }),
+            }))
+          : [];
+
+        const totalAmount = services.reduce(
+          (sum: number, item: any) => sum + item.amount,
+          0
         );
+
+        const totalCost = services.reduce(
+          (sum: number, item: any) => sum + item.cost,
+          0
+        );
+
+        return {
+          id: row.id,
+          customerName: row.client?.companyName ?? "—",
+          customerPhone:
+            row.contactPhone ?? row.client?.phone ?? "",
+          existingCompany: row.client?.companyName,
+          bookingCompany: row.client?.companyName,
+          booker: row.booker?.name ?? "",
+          tourOperator: row.tourOperator ?? "",
+          travelDate: row.startDate,
+          status: row.status,
+          bookingStatus: "Created" as const,
+          paid: 0,
+          services,
+          totalAmount,
+          totalCost,
+          expectedProfit: totalAmount - totalCost,
+          remaining: totalAmount,
+          createdAt: row.createdAt,
+        };
       })
+    );
+  })
       .catch((error) =>
         toast.error(
           error instanceof Error ? error.message : "Unable to load bookings.",

@@ -83,7 +83,7 @@ const handleLogin = async (
 
             <div>
               <h1 className="text-lg font-extrabold tracking-wide">
-                BLUE HORIZON
+                Nile Crocodile
               </h1>
               <p className="mt-0.5 text-[9px] font-semibold tracking-[0.32em] text-blue-200">
                 TRAVEL MANAGEMENT
