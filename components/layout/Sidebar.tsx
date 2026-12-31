@@ -157,8 +157,9 @@ onClose();
 
         {/* Brand */}
         <div className="relative z-10 flex h-[82px] shrink-0 items-center justify-between px-5">
-          <Link
+<Link
   href="/dashboard"
+  prefetch={false}
   onClick={(event) => handleNavigation(event, "/dashboard")}
   className="flex items-center gap-3"
 >
@@ -201,21 +202,22 @@ onClose();
                   const Icon = item.icon;
 
                   return (
-                 <Link
+          <Link
   key={item.href}
   href={item.href}
+  prefetch={false}
   onClick={(event) => handleNavigation(event, item.href)}
-                      className={`
-                        group relative flex h-[39px] items-center gap-[12px]
-                        rounded-xl px-[12px] text-[13px] font-medium
-                        transition-all duration-200
-                        ${
-                          active
-                            ? "bg-gradient-to-r from-[#F7E5B6] via-[#F3D58F] to-[#E9BF6E] text-[#142B4A] shadow-[0_4px_14px_rgba(214,173,96,0.20)]"
-                            : "text-blue-50/90 hover:bg-white/[0.08] hover:text-white"
-                        }
-                      `}
-                    >
+  className={`
+    group relative flex h-[39px] items-center gap-[12px]
+    rounded-xl px-[12px] text-[13px] font-medium
+    transition-all duration-200
+    ${
+      active
+        ? "bg-gradient-to-r from-[#F7E5B6] via-[#F3D58F] to-[#E9BF6E] text-[#142B4A] shadow-[0_4px_14px_rgba(214,173,96,0.20)]"
+        : "text-blue-50/90 hover:bg-white/[0.08] hover:text-white"
+    }
+  `}
+>
                       <Icon
                         size={19}
                         strokeWidth={active ? 2.5 : 2}
