@@ -154,7 +154,6 @@ const openBooking = (id: string) => {
   const [sortBy, setSortBy] = useState<"newest" | "oldest" | "amount">(
     "newest",
   );
-
   useEffect(() => {
     let mounted = true;
     apiRequest<any[]>("/bookings")
