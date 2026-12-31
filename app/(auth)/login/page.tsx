@@ -48,7 +48,7 @@ const handleLogin = async (
     setUser(auth.user);
 
     router.replace("/bookings");
-    router.refresh();
+    // router.refresh();
   } catch (error) {
     setError(
       error instanceof Error
