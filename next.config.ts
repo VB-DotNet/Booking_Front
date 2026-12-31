@@ -22,15 +22,15 @@ const nextConfig: NextConfig = {
     },
   },
 
-  async rewrites() {
-    return [
-      {
-        source: "/api/:path*",
-        destination:
-          "https://baking-visible-agency.ngrok-free.dev/booking/api/:path*",
-      },
-    ];
-  },
+async rewrites() {
+  return [
+    {
+      source: "/api/:path*",
+      destination:
+        "https://baking-visible-agency.ngrok-free.dev/booking/api/:path*",
+    },
+  ];
+},
 };
 
 export default nextConfig;

@@ -31,24 +31,15 @@ const navigation = [
       { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     ],
   },
-  {
-    title: "MANAGEMENT",
-    items: [
-      { label: "Bookings", href: "/bookings", icon: CalendarDays },
-      { label: "Suppliers", href: "/suppliers", icon: Handshake },
-      { label: "Customers", href: "/customers", icon: Users },
-      { label: "Delegates", href: "/delegates", icon: UserCheck },
-      { label: "Tour Operators", href: "/tour-operators", icon: Plane },
-      { label: "Services", href: "/services", icon: Hotel },
-    ],
-  },
-  {
-    title: "ANALYTICS",
-    items: [
-      { label: "Transactions", href: "/transactions", icon: Receipt },
-      { label: "Reports", href: "/reports", icon: BarChart3 },
-    ],
-  },
+{
+  title: "MANAGEMENT",
+  items: [
+    { label: "Bookings", href: "/bookings", icon: CalendarDays },
+    { label: "Suppliers", href: "/suppliers", icon: Handshake },
+    { label: "Customers", href: "/customers", icon: Users },
+    { label: "Delegates", href: "/delegates", icon: UserCheck },
+  ],
+},
 ];
 
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
